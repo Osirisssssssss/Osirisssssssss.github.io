@@ -1,8 +1,6 @@
 "use client";
 import { useState } from "react";
 
-export const metadata = { title: "Contact / Collaborate" };
-
 export default function ContactPage() {
   const [status, setStatus] = useState<string | null>(null);
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {

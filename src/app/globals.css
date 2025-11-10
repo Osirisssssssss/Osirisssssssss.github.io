@@ -1,26 +1,188 @@
 @import "tailwindcss";
 
+/*
+  Global design tokens and utilities inspired by the handoff guide.
+  Tailwind v4 is active via @import "tailwindcss". We expose CSS vars for theme.
+*/
+
+/* smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0b0f17; /* deep space */
+  --bg-soft: #0f1626;
+  --surface: rgba(255,255,255,0.03);
+  --text: #e6eef8;
+  --muted: #9fb2c6;
+  --accent: #ff8a3d; /* warm amber/orange */
+  --accent-2: #28d7d7; /* teal glow */
+  --ring: rgba(255, 138, 61, 0.6);
+  --glass: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-orbitron);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Utility classes */
+.bg-gradient-radial {
+  background: radial-gradient(circle, var(--tw-gradient-stops));
+}
+
+/* Space gradient background + subtle grid + stars */
+html, body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #0b0f17;
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+  min-height: 100%;
+  position: relative;
 }
+
+/* grid overlay on background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 47px, rgba(255,255,255,0.03) 47px, rgba(255,255,255,0.03) 48px),
+    repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(255,255,255,0.03) 47px, rgba(255,255,255,0.03) 48px),
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 85% 25%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1.2px 1.2px at 45% 70%, rgba(255,255,255,0.35), transparent),
+    radial-gradient(1px 1px at 70% 90%, rgba(255,255,255,0.25), transparent),
+    radial-gradient(1.5px 1.5px at 22% 55%, rgba(255,255,255,0.28), transparent),
+    radial-gradient(1px 1px at 55% 40%, rgba(255,255,255,0.32), transparent);
+  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  opacity: 0.7;
+  z-index: -3;
+}
+
+/* ambient glow orbs - teal and orange */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: 
+    radial-gradient(800px 700px at 85% 15%, rgba(40, 215, 215, 0.12), transparent 65%),
+    radial-gradient(900px 800px at 10% 85%, rgba(255, 138, 61, 0.15), transparent 65%);
+  opacity: 1;
+  z-index: -2;
+}
+
+/* film grain texture */
+main::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  z-index: -1;
+}
+
+/* ensure content is above background layers */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* subtle grid overlay */
+.grid-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px;
+  mask-image: radial-gradient(80% 80% at 50% 50%, black, transparent 90%);
+  pointer-events: none;
+}
+
+/* glass panel utility */
+.glass {
+  background: linear-gradient(135deg, rgba(15, 22, 38, 0.95), rgba(11, 15, 23, 0.98));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+  position: relative;
+}
+
+/* neon button ring */
+.neon-ring {
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.1) inset, 0 0 28px rgba(255,138,61,0.4), 0 4px 16px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+.neon-ring:hover {
+  box-shadow: 0 0 0 1px rgba(255,138,61,0.6) inset, 0 0 36px rgba(255,138,61,0.6), 0 6px 20px rgba(0,0,0,0.4);
+}
+
+/* focus outlines */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* container */
+.container-page {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .container-page {
+    padding-inline: 1rem;
+  }
+}
+
+/* HUD ring animations */
+@keyframes hud-rotate {
+  to { transform: rotate(360deg); }
+}
+.hud-rotate {
+  transform-origin: 100px 100px;
+  animation: hud-rotate 12s linear infinite;
+}
+.hud-rotate-slow {
+  transform-origin: 100px 100px;
+  animation: hud-rotate 24s linear infinite reverse;
+}
+
+/* Fancy card hover */
+.card-tilt {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.card-tilt:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 16px 40px rgba(40,215,215,0.2), 0 0 0 1px rgba(255,255,255,0.08) inset;
+  border-color: rgba(40,215,215,0.4);
+}
+
+.hero-grid svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+

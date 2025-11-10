@@ -1,20 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Academic portfolio scaffold for Yugansh Kanoje. Built with Next.js App Router, Tailwind v4, and TypeScript. Includes pages for Research, Publications, CV, and Contact plus a minimal data layer.
 
 ## Getting Started
 
-First, run the development server:
+Run the development server (Windows PowerShell):
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```powershell
+npm install; npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
+
+Pages:
+- `/` — Hero + About
+- `/research` — Project grid with tags
+- `/publications` — Publication list
+- `/cv` — Timeline placeholder + download CTA
+- `/contact` — Contact form posts to `/api/contact`
+
+Customize:
+- Edit tokens in `src/app/globals.css`
+- Edit header/footer in `src/components/layout/`
+- Data in `src/data/projects.ts` and `src/data/publications.ts`
+
+Deploy: push to a Git repo and connect to Vercel.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
